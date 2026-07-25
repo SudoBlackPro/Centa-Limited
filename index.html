@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Centa – Software Company</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --royal: #1a3dbf;
+      --sky: #38b6ff;
+      --sky-light: #e8f6ff;
+      --bg: #ffffff;
+      --bg2: #f4f8ff;
+      --card: #ffffff;
+      --text: #0d1b3e;
+      --text-muted: #4a5568;
+      --border: #dce8f5;
+      --shadow: 0 4px 24px rgba(26,61,191,0.08);
+      --nav-bg: rgba(255,255,255,0.92);
+    }
+    [data-theme="dark"] {
+      --bg: #0a0f1e;
+      --bg2: #0f1629;
+      --card: #121a30;
+      --text: #e8eeff;
+      --text-muted: #8899bb;
+      --border: #1e2d50;
+      --shadow: 0 4px 24px rgba(0,0,0,0.4);
+      --nav-bg: rgba(10,15,30,0.95);
+      --sky-light: #0d1f3a;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      transition: background 0.3s, color 0.3s;
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      height: 64px;
+      display: flex; align-items: center; justify-content: space-between;
+      transition: background 0.3s, border-color 0.3s;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none;
+    }
+    .logo-icon {
+      width: 36px; height: 36px;
+      background: linear-gradient(135deg, var(--royal), var(--sky));
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 18px; color: #fff;
+      letter-spacing: -1px;
+    }
+    .logo-text {
+      font-size: 1.3rem; font-weight: 800;
+      color: var(--royal);
+      letter-spacing: -0.5px;
+    }
+    [data-theme="dark"] .logo-text { color: var(--sky); }
+
+    .nav-links {
+      display: flex; align-items: center; gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none; color: var(--text-muted);
+      font-size: 0.9rem; font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--royal); }
+    [data-theme="dark"] .nav-links a:hover { color: var(--sky); }
+
+    .nav-right { display: flex; align-items: center; gap: 1rem; }
+
+    .theme-toggle {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      cursor: pointer;
+      width: 52px; height: 28px;
+      position: relative;
+      transition: background 0.3s, border-color 0.3s;
+    }
+    .theme-toggle::after {
+      content: '';
+      position: absolute;
+      top: 3px; left: 3px;
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--royal), var(--sky));
+      transition: transform 0.3s;
+    }
+    [data-theme="dark"] .theme-toggle::after { transform: translateX(24px); }
+
+    .theme-icon { font-size: 0.8rem; color: var(--text-muted); }
+
+    .btn-nav {
+      background: linear-gradient(135deg, var(--royal), var(--sky));
+      color: #fff; border: none; padding: 0.5rem 1.2rem;
+      border-radius: 50px; font-size: 0.85rem; font-weight: 600;
+      cursor: pointer; text-decoration: none;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .btn-nav:hover { opacity: 0.9; transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; text-align: center;
+      padding: 100px 2rem 4rem;
+      background: var(--bg);
+      position: relative; overflow: hidden;
+    }
+    .hero-blur {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+      opacity: 0.18;
+    }
+    .hero-blur-1 {
+      width: 500px; height: 500px;
+      background: var(--royal);
+      top: -100px; left: -150px;
+    }
+    .hero-blur-2 {
+      width: 400px; height: 400px;
+      background: var(--sky);
+      bottom: 0; right: -100px;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--sky-light);
+      border: 1px solid var(--sky);
+      color: var(--royal);
+      font-size: 0.8rem; font-weight: 600;
+      padding: 0.35rem 1rem; border-radius: 50px;
+      margin-bottom: 1.5rem;
+    }
+    [data-theme="dark"] .hero-badge { color: var(--sky); }
+    .badge-dot {
+      width: 6px; height: 6px; background: var(--sky); border-radius: 50%;
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; } 50% { opacity: 0.3; }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 900; line-height: 1.1;
+      letter-spacing: -2px;
+      margin-bottom: 1.5rem;
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, var(--royal), var(--sky));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero p {
+      font-size: 1.15rem; color: var(--text-muted);
+      max-width: 560px; margin: 0 auto 2.5rem;
+    }
+    .hero-ctas { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--royal), var(--sky));
+      color: #fff; border: none; padding: 0.85rem 2rem;
+      border-radius: 50px; font-size: 1rem; font-weight: 700;
+      cursor: pointer; text-decoration: none;
+      box-shadow: 0 8px 32px rgba(56,182,255,0.3);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(56,182,255,0.4); }
+    .btn-secondary {
+      background: transparent;
+      color: var(--royal); border: 2px solid var(--royal);
+      padding: 0.85rem 2rem; border-radius: 50px;
+      font-size: 1rem; font-weight: 700;
+      cursor: pointer; text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+    }
+    [data-theme="dark"] .btn-secondary { color: var(--sky); border-color: var(--sky); }
+    .btn-secondary:hover { background: var(--royal); color: #fff; }
+    [data-theme="dark"] .btn-secondary:hover { background: var(--sky); color: #0a0f1e; }
+
+    .hero-stats {
+      display: flex; gap: 3rem; margin-top: 4rem;
+      flex-wrap: wrap; justify-content: center;
+    }
+    .stat { text-align: center; }
+    .stat-num {
+      font-size: 2rem; font-weight: 900; color: var(--royal);
+      line-height: 1;
+    }
+    [data-theme="dark"] .stat-num { color: var(--sky); }
+    .stat-label { font-size: 0.8rem; color: var(--text-muted); margin-top: 4px; }
+
+    /* ── SECTION COMMONS ── */
+    section { padding: 5rem 2rem; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .section-tag {
+      font-size: 0.8rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 2px; color: var(--sky); margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      font-weight: 800; letter-spacing: -1px; margin-bottom: 1rem;
+    }
+    .section-sub { color: var(--text-muted); font-size: 1rem; max-width: 520px; }
+
+    /* ── SERVICES ── */
+    #services { background: var(--bg2); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem; margin-top: 3rem;
+    }
+    .service-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px; padding: 2rem;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+      cursor: default;
+    }
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+      border-color: var(--sky);
+    }
+    .service-icon {
+      width: 52px; height: 52px;
+      background: linear-gradient(135deg, var(--royal), var(--sky));
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; margin-bottom: 1.2rem;
+    }
+    .service-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .service-card p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; }
+
+    /* ── APPS ── */
+    #apps { background: var(--bg); }
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem; margin-top: 3rem;
+    }
+    .app-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px; padding: 1.5rem;
+      display: flex; align-items: center; gap: 1rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .app-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    .app-icon {
+      width: 56px; height: 56px; border-radius: 14px;
+      background: linear-gradient(135deg, var(--royal), var(--sky));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem; flex-shrink: 0;
+    }
+    .app-info h4 { font-weight: 700; margin-bottom: 2px; }
+    .app-info p { font-size: 0.8rem; color: var(--text-muted); }
+    .playstore-badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      margin-top: 6px;
+      background: var(--sky-light);
+      color: var(--royal);
+      font-size: 0.7rem; font-weight: 700;
+      padding: 3px 8px; border-radius: 20px;
+      text-decoration: none;
+    }
+    [data-theme="dark"] .playstore-badge { color: var(--sky); }
+
+    /* ── WHY CENTA ── */
+    #why { background: var(--bg2); }
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem; margin-top: 3rem;
+    }
+    .why-item {
+      text-align: center; padding: 2rem 1rem;
+    }
+    .why-num {
+      font-size: 3rem; font-weight: 900;
+      background: linear-gradient(135deg, var(--royal), var(--sky));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1; margin-bottom: 0.5rem;
+    }
+    .why-label { font-weight: 700; margin-bottom: 0.3rem; }
+    .why-desc { font-size: 0.85rem; color: var(--text-muted); }
+
+    /* ── CTA BAND ── */
+    .cta-band {
+      background: linear-gradient(135deg, var(--royal), #1058d4, var(--sky));
+      padding: 5rem 2rem; text-align: center;
+    }
+    .cta-band h2 {
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      font-weight: 800; color: #fff; margin-bottom: 1rem;
+    }
+    .cta-band p { color: rgba(255,255,255,0.8); margin-bottom: 2rem; font-size: 1rem; }
+    .btn-white {
+      background: #fff; color: var(--royal);
+      border: none; padding: 0.85rem 2rem;
+      border-radius: 50px; font-size: 1rem; font-weight: 700;
+      cursor: pointer; text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: inline-block;
+    }
+    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--bg); }
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+      align-items: start; margin-top: 3rem;
+    }
+    @media (max-width: 720px) { .contact-grid { grid-template-columns: 1fr; gap: 2rem; } }
+    .contact-info h3 { font-size: 1.4rem; font-weight: 700; margin-bottom: 1rem; }
+    .contact-info p { color: var(--text-muted); margin-bottom: 2rem; font-size: 0.95rem; }
+    .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+    .contact-link {
+      display: flex; align-items: center; gap: 12px;
+      text-decoration: none; color: var(--text);
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 1rem 1.2rem;
+      transition: border-color 0.2s, transform 0.2s;
+      font-weight: 500;
+    }
+    .contact-link:hover { border-color: var(--sky); transform: translateX(4px); }
+    .contact-link-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; flex-shrink: 0;
+    }
+    .ig-icon { background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+    .wa-icon { background: #25d366; }
+    .contact-link-text { font-size: 0.85rem; color: var(--text-muted); }
+
+    /* Contact Form */
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group label { font-size: 0.85rem; font-weight: 600; color: var(--text-muted); }
+    .form-group input, .form-group textarea, .form-group select {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 0.8rem 1rem;
+      font-family: inherit; font-size: 0.95rem;
+      color: var(--text); outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+      border-color: var(--sky);
+    }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .form-group select option { background: var(--card); color: var(--text); }
+    .btn-submit {
+      background: linear-gradient(135deg, var(--royal), var(--sky));
+      color: #fff; border: none; padding: 0.85rem;
+      border-radius: 12px; font-size: 1rem; font-weight: 700;
+      cursor: pointer; transition: opacity 0.2s, transform 0.2s;
+    }
+    .btn-submit:hover { opacity: 0.9; transform: translateY(-1px); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      padding: 3rem 2rem;
+    }
+    .footer-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1.5rem;
+    }
+    .footer-brand { display: flex; align-items: center; gap: 10px; }
+    .footer-copy { font-size: 0.82rem; color: var(--text-muted); }
+    .footer-socials { display: flex; gap: 0.75rem; }
+    .social-btn {
+      width: 38px; height: 38px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none; font-size: 1.1rem;
+      border: 1px solid var(--border);
+      background: var(--card);
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .social-btn:hover { border-color: var(--sky); transform: translateY(-2px); }
+
+    /* ── FLOATING WA ── */
+    .wa-float {
+      position: fixed; bottom: 28px; right: 28px; z-index: 200;
+      width: 56px; height: 56px; border-radius: 50%;
+      background: #25d366;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.45);
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .wa-float:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(37,211,102,0.6); }
+    .wa-float svg { width: 30px; height: 30px; fill: #fff; }
+
+    /* ── HAMBURGER (mobile) ── */
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+    .hamburger span { width: 24px; height: 2px; background: var(--text); border-radius: 2px; transition: 0.3s; }
+    @media (max-width: 768px) {
+      .nav-links { display: none; position: absolute; top: 64px; left: 0; right: 0; background: var(--nav-bg); flex-direction: column; padding: 1.5rem 2rem; border-bottom: 1px solid var(--border); gap: 1.2rem; }
+      .nav-links.open { display: flex; }
+      .hamburger { display: flex; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="logo-icon">C</div>
+    <span class="logo-text">centa</span>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#services">Layanan</a></li>
+    <li><a href="#apps">Aplikasi</a></li>
+    <li><a href="#why">Mengapa Centa</a></li>
+    <li><a href="#contact">Kontak</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="theme-toggle" id="themeToggle" title="Toggle dark/light mode" aria-label="Toggle theme"></button>
+    <a href="#contact" class="btn-nav">Hubungi Kami</a>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-blur hero-blur-1"></div>
+  <div class="hero-blur hero-blur-2"></div>
+  <div class="hero-badge">
+    <span class="badge-dot"></span>
+    Software &amp; Security Company
+  </div>
+  <h1>Kami Bangun Solusi <br/><span class="gradient-text">Digital Masa Depan</span></h1>
+  <p>Dari aplikasi mobile hingga audit keamanan siber - Centa menghadirkan teknologi yang handal, aman, dan skalabel untuk bisnis Anda.</p>
+  <div class="hero-ctas">
+    <a href="#services" class="btn-primary">Lihat Layanan</a>
+    <a href="#contact" class="btn-secondary">Konsultasi Gratis</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">10+</div><div class="stat-label">Aplikasi Dirilis</div></div>
+    <div class="stat"><div class="stat-num">50+</div><div class="stat-label">Proyek Selesai</div></div>
+    <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Client Satisfied</div></div>
+    <div class="stat"><div class="stat-num">24/7</div><div class="stat-label">Support</div></div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="section-tag">Layanan Profesional</div>
+    <h2 class="section-title">Solusi Lengkap dari <span class="gradient-text">Satu Tim</span></h2>
+    <p class="section-sub">Centa menyediakan layanan teknologi end-to-end - dari pengembangan hingga keamanan sistem Anda.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🛡️</div>
+        <h3>Security Audit</h3>
+        <p>Evaluasi menyeluruh terhadap sistem, infrastruktur, dan kode Anda untuk menemukan celah keamanan sebelum dieksploitasi.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🔐</div>
+        <h3>Penetration Testing</h3>
+        <p>Simulasi serangan nyata (ethical hacking) untuk menguji ketahanan sistem dan jaringan Anda secara profesional.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📱</div>
+        <h3>App Development</h3>
+        <p>Pengembangan aplikasi Android &amp; iOS yang cepat, ringan, dan siap rilis ke Play Store maupun App Store.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🌐</div>
+        <h3>Web Development</h3>
+        <p>Website dan web app modern - dari landing page bisnis hingga sistem enterprise berbasis cloud.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">⚙️</div>
+        <h3>IT Consulting</h3>
+        <p>Konsultasi teknologi untuk pemilihan stack, arsitektur sistem, dan strategi digital yang sesuai kebutuhan bisnis Anda.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🔧</div>
+        <h3>Maintenance &amp; Support</h3>
+        <p>Pemeliharaan sistem berkelanjutan, monitoring performa, dan dukungan teknis 24/7 untuk operasional tanpa gangguan.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPS -->
+<section id="apps">
+  <div class="container">
+    <div class="section-tag">Produk Kami</div>
+    <h2 class="section-title">Aplikasi di <span class="gradient-text">Play Store</span></h2>
+    <p class="section-sub">Kami merilis aplikasi mobile berkualitas tinggi yang dapat digunakan siapa saja.</p>
+    <div class="apps-grid">
+      <div class="app-card">
+        <div class="app-icon">🚀</div>
+        <div class="app-info">
+          <h4>Aplikasi Centa 1</h4>
+          <p>Segera hadir di Play Store</p>
+          <a href="https://play.google.com/store" target="_blank" class="playstore-badge">▶ Google Play</a>
+        </div>
+      </div>
+      <div class="app-card">
+        <div class="app-icon">💡</div>
+        <div class="app-info">
+          <h4>Aplikasi Centa 2</h4>
+          <p>Segera hadir di Play Store</p>
+          <a href="https://play.google.com/store" target="_blank" class="playstore-badge">▶ Google Play</a>
+        </div>
+      </div>
+      <div class="app-card">
+        <div class="app-icon">🔒</div>
+        <div class="app-info">
+          <h4>Centa Security Tools</h4>
+          <p>Alat keamanan untuk pengguna</p>
+          <a href="https://play.google.com/store" target="_blank" class="playstore-badge">▶ Google Play</a>
+        </div>
+      </div>
+      <div class="app-card">
+        <div class="app-icon">📊</div>
+        <div class="app-info">
+          <h4>More Apps Coming</h4>
+          <p>Pantau terus update kami!</p>
+          <a href="https://www.instagram.com/centa.ltd" target="_blank" class="playstore-badge">📸 Follow IG</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CENTA -->
+<section id="why">
+  <div class="container">
+    <div class="section-tag">Keunggulan Kami</div>
+    <h2 class="section-title">Mengapa Memilih <span class="gradient-text">Centa?</span></h2>
+    <p class="section-sub">Kami tidak hanya membangun - kami memastikan yang kami bangun aman, cepat, dan berdampak.</p>
+    <div class="why-grid">
+      <div class="why-item">
+        <div class="why-num">🔒</div>
+        <div class="why-label">Security First</div>
+        <div class="why-desc">Setiap produk dibangun dengan standar keamanan tinggi sejak baris kode pertama.</div>
+      </div>
+      <div class="why-item">
+        <div class="why-num">⚡</div>
+        <div class="why-label">Delivery Cepat</div>
+        <div class="why-desc">Agile development dengan milestone yang jelas dan tepat waktu.</div>
+      </div>
+      <div class="why-item">
+        <div class="why-num">🎯</div>
+        <div class="why-label">Solusi Tepat Sasaran</div>
+        <div class="why-desc">Kami mendengarkan kebutuhan Anda sebelum menulis satu baris kode pun.</div>
+      </div>
+      <div class="why-item">
+        <div class="why-num">🌐</div>
+        <div class="why-label">Tim Berpengalaman</div>
+        <div class="why-desc">Tim developer dan security expert bersertifikat dengan track record nyata.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<section class="cta-band">
+  <div class="container" style="text-align:center">
+    <h2>Siap Memulai Proyek Anda?</h2>
+    <p>Ceritakan kebutuhan Anda - kami siap memberikan solusi terbaik.</p>
+    <a href="#contact" class="btn-white">Mulai Konsultasi →</a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-tag">Hubungi Kami</div>
+    <h2 class="section-title">Mari <span class="gradient-text">Berkolaborasi</span></h2>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>Kami ada di sini untuk Anda</h3>
+        <p>Apakah Anda butuh audit keamanan, membangun aplikasi, atau sekadar konsultasi - tim Centa siap membantu.</p>
+        <div class="contact-links">
+          <a href="https://www.instagram.com/centa.ltd" target="_blank" class="contact-link">
+            <div class="contact-link-icon ig-icon">📸</div>
+            <div>
+              <div>@centa.ltd</div>
+              <div class="contact-link-text">Instagram · Follow for updates</div>
+            </div>
+          </a>
+          <a href="https://wa.me/6287867738173" target="_blank" class="contact-link">
+            <div class="contact-link-icon wa-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            </div>
+            <div>
+              <div>087867738173</div>
+              <div class="contact-link-text">WhatsApp · Chat langsung</div>
+            </div>
+          </a>
+        </div>
+      </div>
+      <form class="contact-form" onsubmit="handleForm(event)">
+        <div class="form-group">
+          <label>Nama Lengkap</label>
+          <input type="text" placeholder="John Doe" required />
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="john@email.com" required />
+        </div>
+        <div class="form-group">
+          <label>Layanan yang Dibutuhkan</label>
+          <select>
+            <option value="">Pilih layanan...</option>
+            <option>Security Audit</option>
+            <option>Penetration Testing</option>
+            <option>App Development</option>
+            <option>Web Development</option>
+            <option>IT Consulting</option>
+            <option>Lainnya</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Pesan</label>
+          <textarea placeholder="Ceritakan kebutuhan proyek Anda..."></textarea>
+        </div>
+        <button type="submit" class="btn-submit">Kirim Pesan 🚀</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo-icon">C</div>
+      <div>
+        <div style="font-weight:800; font-size:1.1rem;">centa</div>
+        <div class="footer-copy" style="margin-top:2px;">centa.ltd</div>
+      </div>
+    </div>
+    <div class="footer-copy">© 2026 Centa Software Company. All rights reserved.</div>
+    <div class="footer-socials">
+      <a href="https://www.instagram.com/centa.ltd" target="_blank" class="social-btn" title="Instagram">📸</a>
+      <a href="https://wa.me/6287867738173" target="_blank" class="social-btn" title="WhatsApp">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="#25d366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING WA BUTTON -->
+<a href="https://wa.me/6287867738173" target="_blank" class="wa-float" title="Chat via WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+  // Theme toggle
+  const toggle = document.getElementById('themeToggle');
+  const html = document.documentElement;
+
+  const saved = localStorage.getItem('centa-theme') || 'light';
+  html.setAttribute('data-theme', saved);
+
+  toggle.addEventListener('click', () => {
+    const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    html.setAttribute('data-theme', next);
+    localStorage.setItem('centa-theme', next);
+  });
+
+  // Mobile nav
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+  hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // Form handler
+  function handleForm(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.btn-submit');
+    btn.textContent = '✅ Pesan Terkirim!';
+    btn.style.background = '#22c55e';
+    setTimeout(() => {
+      btn.textContent = 'Kirim Pesan 🚀';
+      btn.style.background = '';
+      e.target.reset();
+    }, 3000);
+  }
+
+  // Smooth scroll for nav links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+</script>
+</body>
+</html>
